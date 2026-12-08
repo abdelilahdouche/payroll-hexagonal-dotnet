@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <UserSecretsId>smartnova-techtest-api</UserSecretsId>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\SmartNova.Application\SmartNova.Application.csproj" />
+        <ProjectReference Include="..\SmartNova.Infrastructure\SmartNova.Infrastructure.csproj" />
+    </ItemGroup>
+</Project>

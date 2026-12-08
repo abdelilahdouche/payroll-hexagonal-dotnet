@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmartNova.Api/SmartNova.Api.csproj" />
+    <Project Path="src/SmartNova.Application/SmartNova.Application.csproj" />
+    <Project Path="src/SmartNova.Domain/SmartNova.Domain.csproj" />
+    <Project Path="src/SmartNova.Infrastructure/SmartNova.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SmartNova.Tests.Support/SmartNova.Tests.Support.csproj" />
+    <Project Path="tests/SmartNova.Tests.Domain/SmartNova.Tests.Domain.csproj" />
+    <Project Path="tests/SmartNova.Tests.Application/SmartNova.Tests.Application.csproj" />
+    <Project Path="tests/SmartNova.Tests.Infrastructure/SmartNova.Tests.Infrastructure.csproj" />
+    <Project Path="tests/SmartNova.Tests.Api/SmartNova.Tests.Api.csproj" />
+    <Project Path="tests/SmartNova.Tests.Architecture/SmartNova.Tests.Architecture.csproj" />
+  </Folder>
+</Solution>

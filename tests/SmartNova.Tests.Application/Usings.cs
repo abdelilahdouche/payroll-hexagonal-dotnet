@@ -1,0 +1,12 @@
+global using SmartNova.Application.Email;
+global using SmartNova.Application.Ports;
+global using SmartNova.Application.Requests;
+global using SmartNova.Application.Responses;
+global using SmartNova.Application.UseCases;
+global using SmartNova.Domain.Entities;
+global using SmartNova.Domain.Enums;
+global using SmartNova.Domain.Exceptions;
+global using SmartNova.Domain.Payroll;
+global using SmartNova.Domain.ValueObjects;
+global using SmartNova.Tests.Application.Fakes;
+global using SmartNova.Tests.Support;

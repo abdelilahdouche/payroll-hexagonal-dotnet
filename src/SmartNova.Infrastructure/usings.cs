@@ -1,0 +1,14 @@
+global using System.Text.Json;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using SmartNova.Application.Ports;
+global using SmartNova.Domain.Entities;
+global using SmartNova.Domain.Enums;
+global using SmartNova.Domain.Payroll;
+global using SmartNova.Domain.ValueObjects;
+global using SmartNova.Infrastructure.EntityConfigurations;
+global using SmartNova.Infrastructure.Mapping;
+global using SmartNova.Infrastructure.Models;
+global using SmartNova.Infrastructure.Repositories;
