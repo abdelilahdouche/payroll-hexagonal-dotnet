@@ -37,14 +37,24 @@ public static class ServiceCollectionExtensions
         services.Configure<MailjetOptions>(configuration.GetSection(MailjetOptions.Section));
         services.AddSingleton<IMailjetRequestFactory, MailjetRequestFactory>();
         services.AddSingleton<IMailjetResponseParser, MailjetResponseParser>();
-        services.AddHttpClient<IEmailSender, MailjetEmailSender>(
-            (sp, client) =>
-            {
-                var options = sp.GetRequiredService<IOptions<MailjetOptions>>().Value;
-                client.BaseAddress = new Uri(options.BaseUrl.EndsWith('/') ? options.BaseUrl : options.BaseUrl + "/");
-                client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
-            }
-        );
+        services
+            .AddHttpClient<IEmailSender, MailjetEmailSender>(
+                (sp, client) =>
+                {
+                    var options = sp.GetRequiredService<IOptions<MailjetOptions>>().Value;
+                    client.BaseAddress = new Uri(
+                        options.BaseUrl.EndsWith('/') ? options.BaseUrl : options.BaseUrl + "/"
+                    );
+                    // The limits belong to the resilience pipeline below, not to the HttpClient
+                    client.Timeout = Timeout.InfiniteTimeSpan;
+                }
+            )
+            .AddResilienceHandler("mailjet", (pipeline, context) =>
+                MailjetResiliencePipeline.Configure(
+                    pipeline,
+                    context.ServiceProvider.GetRequiredService<IOptions<MailjetOptions>>().Value
+                )
+            );
 
         return services;
     }

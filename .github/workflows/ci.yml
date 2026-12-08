@@ -4,14 +4,67 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+# A newer push on the same branch cancels the run in progress
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  SOLUTION: SmartNova.TechTest.slnx
 
 jobs:
-  test:
+  build-and-test:
+    name: Build and test
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - run: dotnet build SmartNova.TechTest.slnx --configuration Release
-      - run: dotnet test SmartNova.TechTest.slnx --configuration Release --no-build
+          cache: true
+          cache-dependency-path: "**/*.csproj"
+
+      - name: Restore
+        run: dotnet restore $SOLUTION
+
+      - name: Build
+        run: dotnet build $SOLUTION --configuration Release --no-restore
+
+      # The Infrastructure tests start a real SQL Server with Testcontainers: Docker is available on the runner
+      - name: Test
+        run: >
+          dotnet test $SOLUTION --configuration Release --no-build
+          --logger trx
+          --logger "console;verbosity=normal"
+          --collect:"XPlat Code Coverage"
+          --results-directory ./TestResults
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Tests"
+            for file in $(find TestResults -name "*.trx" | sort); do
+              project=$(grep -o 'codeBase="[^"]*"' "$file" | head -1 | sed 's/.*[\/]//; s/"$//')
+              total=$(grep -o 'total="[0-9]*"' "$file" | head -1 | grep -o '[0-9]*')
+              passed=$(grep -o 'passed="[0-9]*"' "$file" | head -1 | grep -o '[0-9]*')
+              failed=$(grep -o 'failed="[0-9]*"' "$file" | head -1 | grep -o '[0-9]*')
+              echo "- ${project}: ${passed}/${total} passed, ${failed} failed"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload test results and coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults
+          retention-days: 14

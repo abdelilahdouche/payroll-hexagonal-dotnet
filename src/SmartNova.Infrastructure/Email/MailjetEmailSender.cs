@@ -1,4 +1,6 @@
 using Microsoft.Extensions.Logging;
+using Polly.CircuitBreaker;
+using Polly.Timeout;
 using SmartNova.Application.Email;
 using SmartNova.Application.Ports;
 
@@ -27,7 +29,15 @@ public sealed class MailjetEmailSender(
             logger.LogWarning(exception, "Mailjet could not be reached.");
             throw new EmailDeliveryException("Mailjet could not be reached.", exception);
         }
-        catch (TaskCanceledException exception) when (!cancellationToken.IsCancellationRequested)
+        catch (BrokenCircuitException exception)
+        {
+            logger.LogWarning(exception, "Mailjet calls are suspended after repeated failures.");
+            throw new EmailDeliveryException("Mailjet is temporarily unavailable.", exception);
+        }
+        catch (Exception exception)
+            when (exception is TimeoutRejectedException
+                || (exception is TaskCanceledException && !cancellationToken.IsCancellationRequested)
+            )
         {
             logger.LogWarning(exception, "Mailjet did not answer in time.");
             throw new EmailDeliveryException("Mailjet did not answer in time.", exception);
