@@ -9,7 +9,7 @@
         <ProjectReference Include="..\SmartNova.Application\SmartNova.Application.csproj" />
         <ProjectReference Include="..\SmartNova.Domain\SmartNova.Domain.csproj" />
         <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.12" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.12" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.12" />
         <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.13" />
         <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.*" />
